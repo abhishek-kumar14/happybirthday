@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>happy birthday!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #FAF7F2;
+      --ink: #1E1B18;
+      --muted: #7A7068;
+      --gold: #B89A6A;
+      --blush: #E6D5C3;
+      --line: rgba(30,27,24,0.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+
+    .page {
+      display: none;
+      min-height: 100dvh;
+      animation: fadeIn .7s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── BIRTHDAY PAGE ──────────────────────────────────── */
+
+    #birthday {
+      display: block;
+      padding: 0;
+    }
+
+    .bday-hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .bday-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(
+          ellipse 70% 40% at 50% 0%,
+          rgba(230,213,195,.45) 0%,
+          transparent 65%
+        );
+      pointer-events: none;
+    }
+
+    .bday-label {
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+    }
+
+    .bday-name {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 14vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: .4rem;
+      color: var(--ink);
+    }
+
+    .bday-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .bday-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(.95rem, 3.5vw, 1.15rem);
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    /* ─── PHOTOS ─────────────────────────────────────────── */
+
+    .photos-section {
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .photos-grid {
+      display: flex;
+      justify-content: center;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--blush);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .photo-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      transition: transform .5s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.02);
+    }
+
+    .photo-caption {
+      text-align: center;
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    /* ─── BUTTON SECTION ────────────────────────────────── */
+
+    .scroll-section {
+      padding: 3.5rem 1.5rem 5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .divider {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold),
+        transparent
+      );
+    }
+
+    .scroll-note {
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+    }
+
+    .msg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      padding: 1rem 2rem;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: .78rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .msg-btn:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    /* ─── MESSAGE PAGE ──────────────────────────────────── */
+
+    #message {
+      padding: 0 1.5rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .msg-top {
+      padding: 4rem 0 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .msg-top-label {
+      font-size: .68rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .msg-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .msg-photo {
+      margin: 2.5rem auto;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--blush);
+      max-width: 320px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .msg-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .msg-body {
+      padding: 1rem 0 5rem;
+    }
+
+    .msg-para {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .msg-para.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .msg-para em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .msg-sign {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-top: 2.5rem;
+      text-align: right;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .8s ease .6s, transform .8s ease .6s;
+    }
+
+    .msg-sign.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      padding: 1.5rem 0 3rem;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .back-btn:hover {
+      color: var(--ink);
+    }
+
+    /* ─── REVEAL ─────────────────────────────────────────── */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────── */
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--cream);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--blush);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════ PAGE 1: BIRTHDAY ══════════════════ -->
+
+  <div id="birthday" class="page active">
+
+    <div class="bday-hero">
+      <p class="bday-label reveal">
+        14th May · Happy Birthday
+      </p>
+
+      <h1 class="bday-name reveal">
+        <em>Vidushi</em>
+      </h1>
+
+      <p class="bday-tagline reveal">
+        A little corner of today, just for you!
+      </p>
+    </div>
+
+    <div class="photos-section">
+
+      <div class="photos-grid reveal">
+
+        <!-- PHOTO 2 -->
+
+        <div class="photo-card">
+          <img src="you.jpg" alt="Vidushi with cake" />
+        </div>
+
+      </div>
+
+      <p class="photo-caption reveal">
+        Your smile is still my favorite view! ✨
+      </p>
+
+    </div>
+
+    <div class="scroll-section">
+
+      <div class="divider reveal"></div>
+
+      <p class="scroll-note reveal">
+        There's something waiting for you.
+      </p>
+
+      <button class="msg-btn reveal" onclick="goToMessage()">
+        A message for you →
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════ PAGE 2: MESSAGE ═══════════════════ -->
+
+  <div id="message" class="page">
+
+    <div class="msg-top">
+
+      <p class="msg-top-label">
+        Many Many Happy Returns of the day
+      </p>
+
+      <h2 class="msg-heading">
+        Happy Birthday,<br />
+        <em style="font-style:italic; color:var(--gold);">
+          Vashu!
+        </em>
+      </h2>
+
+    </div>
+
+    <!-- PHOTO 3 -->
+
+    <div class="msg-photo reveal">
+      <img src="han.png" alt="Our hands" />
+    </div>
+
+    <div class="msg-body">
+
+
+  <p class="msg-para">
+    I know this year hasn't been easy for you.
+    Maybe harder than you ever expected it to be.
+    Some days probably felt exhausting in ways you couldn't even explain,
+    the pressure, the overthinking, the uncertainty,
+    the feeling of carrying too much all at once.
+  </p>
+
+  <p class="msg-para">
+    But even after everything,
+    <em>you still wake up every day and keep going.</em>
+    And I hope you realize how strong that makes you.
+    Not loud strength. Not perfect strength.
+    <em>Real strength.</em>
+    The kind that keeps moving forward even when life feels heavy.
+  </p>
+
+  <p class="msg-para">
+    I wish you could see yourself the way I see you.
+    Because despite all the stress, all the doubts,
+    all the moments where you feel lost or tired,
+    <em>you are still one of the most beautiful souls I have ever known.</em>
+  </p>
+
+  <p class="msg-para">
+    One day, all of this will make sense.
+    The difficult nights.
+    The tears.
+    The waiting.
+    The pressure.
+    The moments where you questioned yourself.
+  </p>
+
+  <p class="msg-para">
+    One day you'll look back at this version of yourself,
+    this tired, emotional, overwhelmed version,
+    and you'll feel <em>proud.</em>
+    <em>So unbelievably proud.</em>
+    Because you survived the days you thought would break you.
+    Because you kept believing even when things felt uncertain.
+    <em>Because you didn't give up on yourself.</em>
+  </p>
+
+  <p class="msg-para">
+    And I need you to remember something:
+    <em>everything is going to be okay.</em>
+    Maybe not immediately.
+    Maybe not all at once.
+    But slowly, gently,
+    <em>life will become lighter again.</em>
+  </p>
+
+  <p class="msg-para">
+    The things keeping you awake today won't hurt forever.
+    The confusion will settle.
+    The answers will come.
+    <em>The happiness meant for you will find you.</em>
+  </p>
+
+  <p class="msg-para">
+    You are not alone in any of this.
+    <em>We will deal with things together.</em>
+    The difficult days.
+    The breakdowns.
+    The stress.
+    The fear.
+    <em>All of it.</em>
+  </p>
+
+  <p class="msg-para">
+    And no matter how complicated life gets,
+    I hope you never forget how deeply loved you are.
+    Not because you're perfect.
+    Not because you always have everything figured out.
+    But because of who you are,
+    <em>your heart, your smile, your softness, your strength.</em>
+  </p>
+
+  <p class="msg-para">
+    Your smile deserves peaceful mornings.
+    Your heart deserves all the love.
+    Your mind deserves rest.
+    <em>And you deserve a life that feels beautiful again.</em>
+  </p>
+
+  <p class="msg-para">
+    I truly believe the best days of your life are still waiting for you.
+    The version of you that's happy,
+    healed,
+    confident,
+    proud of herself,
+    and finally at peace,
+    <em>she's coming.</em>
+    Slowly, but surely.
+  </p>
+
+  <p class="msg-para">
+    Until then,
+    I'll keep reminding you of your strength whenever you forget it.
+    I'll keep believing in you on the days you can't believe in yourself.
+    <em>And I'll keep loving you through all of it.</em>
+  </p>
+
+  <p class="msg-para">
+    So today, on your birthday,
+    I don't just wish you happiness.
+    I wish you healing.
+    Peace.
+    Confidence.
+    Softer days.
+    Bigger smiles.
+    Quiet happiness.
+    <em>And a future that makes every difficult moment worth surviving.</em>
+  </p>
+
+  <p class="msg-para" style="font-size:1.35rem; line-height:1.7;">
+    Happy Birthday, vashu.
+    <em>You are stronger than you think,</em>
+    <em>more beautiful than you realize,</em>
+    and
+    <em>more loved than words will ever fully explain!</em>
+  </p>
+
+  <p class="msg-sign">
+    — i love you! ❤️
+  </p>
+
+</div>
+
+    <a class="back-btn" onclick="goBack()">
+      ← Back to the beginning
+    </a>
+
+  </div>
+
+  <script>
+    const birthdayPage = document.getElementById('birthday');
+    const messagePage = document.getElementById('message');
+
+    function goToMessage() {
+  birthdayPage.classList.remove('active');
+  messagePage.classList.add('active');
+
+  // scroll DOWN smoothly to message page
+  messagePage.scrollIntoView({
+    behavior: 'smooth'
+  });
+
+  revealMessageParagraphs();
+}
+
+    function goBack() {
+  messagePage.classList.remove('active');
+  birthdayPage.classList.add('active');
+
+  // scroll back to top smoothly
+  birthdayPage.scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+    // Reveal animation observer
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    function revealMessageParagraphs() {
+      const paras = document.querySelectorAll('.msg-para');
+      const sign = document.querySelector('.msg-sign');
+
+      paras.forEach((p, index) => {
+        setTimeout(() => {
+          p.classList.add('visible');
+        }, index * 250);
+      });
+
+      setTimeout(() => {
+        sign.classList.add('visible');
+      }, paras.length * 250);
+    }
+
+    // Initial reveal
+
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add('visible');
+        }, i * 120);
+      });
+    });
+  </script>
+
+</body>
+</html>
